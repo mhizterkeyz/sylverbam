@@ -85,7 +85,7 @@ function Header() {
       <Container>
         <div className="glass shadow-soft flex items-center justify-between gap-4 rounded-2xl py-2 pr-2 pl-4">
           <a href="#home" className="shrink-0" aria-label={`${company.short} home`}>
-            <img src="/logo.png" alt={company.name} className="h-11 w-auto mix-blend-multiply" />
+            <img src="/logo.png" alt={company.name} width={360} height={196} className="h-11 w-auto mix-blend-multiply" />
           </a>
 
           <nav className="hidden items-center gap-1 rounded-full bg-brand-900/[0.06] p-1 md:flex">
@@ -502,7 +502,7 @@ function Footer() {
   return (
     <footer className="border-t border-brand-900/[0.08] py-8">
       <Container className="flex flex-col items-center justify-between gap-4 text-sm text-ink-muted sm:flex-row">
-        <img src="/logo.png" alt={company.name} className="h-10 w-auto mix-blend-multiply" />
+        <img src="/logo.png" alt={company.name} width={360} height={196} className="h-10 w-auto mix-blend-multiply" />
         <p className="tabular-nums">
           © {YEAR} {company.name} · {company.rc}
         </p>
