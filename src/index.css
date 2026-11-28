@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand greens — taken from the Sylverbalm logo, one hue family */
+  --color-brand-50: oklch(0.975 0.018 160);
+  --color-brand-100: oklch(0.94 0.04 158);
+  --color-brand-200: oklch(0.87 0.07 156);
+  --color-brand-400: oklch(0.68 0.13 152);
+  --color-brand-500: oklch(0.55 0.13 150);
+  --color-brand-600: oklch(0.47 0.12 150);
+  --color-brand-700: oklch(0.39 0.1 152);
+  --color-brand-800: oklch(0.31 0.08 155);
+  --color-brand-900: oklch(0.24 0.06 158);
+  --color-brand-950: oklch(0.18 0.045 160);
+
+  /* Cool neutrals tinted toward the brand hue */
+  --color-ink: oklch(0.22 0.02 160);
+  --color-ink-muted: oklch(0.47 0.02 160);
+  --color-surface: oklch(0.985 0.012 165);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility ring-hair {
+  box-shadow: 0 0 0 1px oklch(0.22 0.02 160 / 0.08);
+}
+
+@utility shadow-soft {
+  box-shadow:
+    0 0 0 1px oklch(0.22 0.02 160 / 0.06),
+    0 1px 2px oklch(0.22 0.02 160 / 0.04),
+    0 2px 4px oklch(0.22 0.02 160 / 0.04),
+    0 4px 8px oklch(0.22 0.02 160 / 0.04),
+    0 8px 16px oklch(0.22 0.02 160 / 0.04),
+    0 16px 32px oklch(0.22 0.02 160 / 0.04);
+}
+
+@utility glass {
+  background: oklch(1 0 0 / 0.72);
+  backdrop-filter: blur(12px) saturate(1.8);
+  -webkit-backdrop-filter: blur(12px) saturate(1.8);
+}
