@@ -2,17 +2,15 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
+/** Production domain (the bare domain redirects here). */
+const DEFAULT_SITE_URL = 'https://www.sylverbalm.com.ng'
+
 /**
  * Absolute site URL for canonical, Open Graph, JSON-LD and the sitemap.
- * Set SITE_URL once a custom domain exists; on Vercel it otherwise falls back
- * to the project's production domain.
+ * SITE_URL overrides it (e.g. for a staging deploy).
  */
 function siteUrl(): string {
-  const explicit = process.env.SITE_URL
-  if (explicit) return explicit.replace(/\/+$/, '')
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  if (vercel) return `https://${vercel}`
-  return 'http://localhost:5173'
+  return (process.env.SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
 }
 
 function seo(): Plugin {
